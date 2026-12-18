@@ -1,4 +1,4 @@
-//#region src/index.ts
+// src/index.ts
 /**
 * Build the EmDash plugin descriptor for the Cloudflare Email Sending
 * transport. Takes no arguments — From address and binding name are
@@ -7,7 +7,7 @@
 function cloudflareEmail() {
 	return {
 		id: "cf-email-sending",
-		version: "1.0.1",
+		version: "1.1.0",
 		format: "standard",
 		entrypoint: "@livspect/emdash-cloudflare-email/sandbox",
 		capabilities: ["hooks.email-transport:register"],
@@ -18,5 +18,4 @@ function cloudflareEmail() {
 		}]
 	};
 }
-//#endregion
 export { cloudflareEmail, cloudflareEmail as default };

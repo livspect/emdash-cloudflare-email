@@ -8,13 +8,13 @@ It registers the exclusive `email:deliver` transport on EmDash's email
 pipeline, so any time EmDash sends an email it goes through `env.EMAIL.send()`
 on your Cloudflare Worker — **no API keys, no SMTP, no external SaaS.**
 
-> Targets the **EmDash 0.19+** plugin model, including **EmDash 1.x** (verified
-> on **0.27** and **1.4**). This is a full rewrite of the 0.9-era plugin and is
+> Targets **EmDash 1.8+** (verified on **1.8.0**). Sites on older EmDash
+> versions stay on `1.0.x` (see [Compatibility](#compatibility)). This is a full rewrite of the 0.9-era plugin and is
 > **not backward compatible** — see [Migrating from 0.1.x](#migrating-from-01x).
 
 ## Requirements
 
-- An EmDash project on **0.19.0 or newer**, up to 1.x (see [Compatibility](#compatibility)).
+- An EmDash project on **1.8.0 or newer** within 1.x (see [Compatibility](#compatibility)).
 - Hosting on **Cloudflare Workers** (not Pages, not Node).
 - Your sender domain must be onboarded to Cloudflare Email Sending:
   Dashboard → **Compute → Email Service → Email Sending → Onboard Domain**, or
@@ -30,13 +30,14 @@ land in a new major version, so `^1.0.0` picks up every 1.x fix and feature.
 
 | Plugin  | EmDash (peer range) | Verified with |
 | ------- | ------------------- | ------------- |
+| `1.1.x` | `>=1.8.0 <2.0.0`    | 1.8.0 (typecheck / tests / build) |
 | `1.0.x` | `>=0.19.0 <2.0.0`   | 0.27.0, 1.4.0 (typecheck / build); published on npm as `@livspect/emdash-cloudflare-email` |
 | `0.4.x` | `>=0.19.0 <2.0.0`   | 0.27.0, 1.4.0 (typecheck / build); GitHub install only |
 | `0.3.x` | `>=0.19.0`          | 0.27.0 |
 | `0.2.x` | `>=0.19.0`          | 0.19.x (uses the deprecated `email:provide` capability name) |
 | `0.1.x` | `>=0.9.0`           | 0.9.x (legacy plugin model) |
 
-The same build serves both 0.27 and 1.x. On EmDash 1.x, the `cc` and
+On EmDash 1.x, the `cc` and
 per-message `replyTo` fields that core passes to `email:deliver` are forwarded
 to the binding; a per-message Reply-To takes precedence over the Reply-To
 setting below.
@@ -192,11 +193,9 @@ The plugin was rewritten for EmDash 0.19. If you used `0.1.x`:
 ## Releasing
 
 1. Bump `version` in `package.json` and in the descriptor in `src/index.ts`.
-2. Rebuild and commit `dist/` (`npm run build`); it stays committed so GitHub
-   installs keep working.
-   If dependencies changed, regenerate `package-lock.json` with the npm version
-   pinned in the workflow, from a clean directory:
-   `npx npm@11.19.1 install --package-lock-only` (copy only `package.json` there).
+2. Rebuild and commit `dist/` (`pnpm build`); it stays committed so GitHub
+   installs keep working. Dependencies are managed with pnpm (the version in
+   `packageManager`); commit `pnpm-lock.yaml`.
 3. Merge to `main`, then push a `vX.Y.Z` tag. The `Publish to npm` workflow
    checks the tag against `package.json`, rebuilds, verifies `dist/` and
    publishes with npm trusted publishing.

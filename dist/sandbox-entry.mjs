@@ -1,6 +1,5 @@
 import { env } from "cloudflare:workers";
-//#endregion
-//#region src/sandbox-entry.ts
+// src/sandbox-entry.ts
 const CATALOGS = {
 	en: {
 		intro: "Send transactional email through the Cloudflare Email Sending Workers binding. No API token is required — authentication happens via the binding. The From domain must be onboarded to Cloudflare Email Sending (`wrangler email sending enable yourdomain.com` or the dashboard).",
@@ -345,5 +344,4 @@ var sandbox_entry_default = {
 	} },
 	routes: { admin: { handler: adminHandler } }
 };
-//#endregion
 export { sandbox_entry_default as default, resolveFrom, toSendAddress };
