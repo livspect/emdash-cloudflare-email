@@ -1,6 +1,15 @@
+/**
+ * Sandbox entrypoint for emdash-cloudflare-email.
+ *
+ * Implements the exclusive `email:deliver` hook (the single active transport
+ * selected in EmDash → Settings → Email) plus a Block Kit admin settings
+ * page for configuring the From address and the binding name, with a
+ * test-send action.
+ *
+ * Delivery goes through the host Worker's Cloudflare Email Sending binding
+ * (`env.EMAIL.send(...)` by default) — no API token required.
+ */
 import { PluginContext } from "emdash/plugin";
-
-//#region src/sandbox-entry.d.ts
 /**
  * Admin UI locale. Source code stays English-only — all translated strings
  * live in the JSON catalogs under `./locales`, keyed identically.
@@ -35,14 +44,65 @@ type SendAddress = {
  * plain string — `{ email }` alone is rejected at send time.
  * (exported for tests)
  */
-declare function toSendAddress(email: string, name: string | undefined): SendAddress;
+export declare function toSendAddress(email: string, name: string | undefined): SendAddress;
 /**
  * Resolve the configured sender into a Cloudflare `from` value. Combines the
  * From email with the optional display name. Throws if the From address is
  * missing or invalid (so callers surface a clear setup error).
  */
 /** Resolve the sender from settings. (exported for tests) */
-declare function resolveFrom(ctx: PluginContext): Promise<SendAddress>;
+export declare function resolveFrom(ctx: PluginContext): Promise<SendAddress>;
+declare const adminHandler: (routeCtx: {
+  input: unknown;
+}, ctx: PluginContext) => Promise<{
+  blocks: ({
+    type: string;
+    text: string;
+    submit?: undefined;
+    fields?: undefined;
+  } | {
+    text?: undefined;
+    type: string;
+    submit: {
+      label: string;
+      action_id: string;
+    };
+    fields: ({
+      type: string;
+      action_id: string;
+      label: string;
+      options: {
+        label: string;
+        value: string;
+      }[];
+      initial_value: Locale;
+      placeholder?: undefined;
+      required?: undefined;
+    } | {
+      options?: undefined;
+      type: string;
+      action_id: string;
+      label: string;
+      placeholder: string;
+      initial_value: string;
+      required: boolean;
+    })[];
+  } | {
+    text?: undefined;
+    type: string;
+    submit: {
+      label: string;
+      action_id: string;
+    };
+    fields: {
+      type: string;
+      action_id: string;
+      label: string;
+      placeholder: string;
+      initial_value: string;
+    }[];
+  })[];
+}>;
 /**
  * Standard/sandbox-format entrypoint: a bare `{ hooks, routes }` object
  * annotated with `satisfies SandboxedPlugin` — EmDash standard plugins
@@ -57,59 +117,8 @@ declare const _default: {
   };
   routes: {
     admin: {
-      handler: (routeCtx: {
-        input: unknown;
-      }, ctx: PluginContext) => Promise<{
-        blocks: ({
-          type: string;
-          text: string;
-          submit?: undefined;
-          fields?: undefined;
-        } | {
-          type: string;
-          submit: {
-            label: string;
-            action_id: string;
-          };
-          fields: ({
-            type: string;
-            action_id: string;
-            label: string;
-            options: {
-              label: string;
-              value: string;
-            }[];
-            initial_value: Locale;
-            placeholder?: undefined;
-            required?: undefined;
-          } | {
-            type: string;
-            action_id: string;
-            label: string;
-            placeholder: string;
-            initial_value: string;
-            required: boolean;
-            options?: undefined;
-          })[];
-          text?: undefined;
-        } | {
-          type: string;
-          submit: {
-            label: string;
-            action_id: string;
-          };
-          fields: {
-            type: string;
-            action_id: string;
-            label: string;
-            placeholder: string;
-            initial_value: string;
-          }[];
-          text?: undefined;
-        })[];
-      }>;
+      handler: typeof adminHandler;
     };
   };
 };
-//#endregion
-export { _default as default, resolveFrom, toSendAddress };
+export { _default as default };
