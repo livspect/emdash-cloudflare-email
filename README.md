@@ -46,7 +46,6 @@ setting below.
 
 ```sh
 pnpm add @livspect/emdash-cloudflare-email
-# or: npm i @livspect/emdash-cloudflare-email
 ```
 
 ### Migrating from a GitHub install (0.4.x and earlier)
