@@ -54,7 +54,7 @@ Up to 0.4.x the plugin was installed straight from GitHub under the unscoped
 name `emdash-cloudflare-email`. From 1.0.0 it is published on npm as `@livspect/emdash-cloudflare-email`, and
 the plugin locates its sandbox entry by that name, so update every reference:
 
-1. `package.json`: replace the `"emdash-cloudflare-email": "github:tmyuu/emdash-cloudflare-email#v…"`
+1. `package.json`: replace the `"emdash-cloudflare-email": "github:livspect/emdash-cloudflare-email#v…"`
    dependency with `"@livspect/emdash-cloudflare-email": "^1.0.0"`. If the package is listed under
    `pnpm.onlyBuiltDependencies`, remove it — the npm tarball ships a built `dist/`.
 2. `astro.config.mjs`: import from `@livspect/emdash-cloudflare-email`, and rename any Vite

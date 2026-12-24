@@ -42,12 +42,12 @@
   "author": "Yushi Matsui <https://github.com/tmyuu>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tmyuu/emdash-cloudflare-email.git"
+    "url": "git+https://github.com/livspect/emdash-cloudflare-email.git"
   },
   "bugs": {
-    "url": "https://github.com/tmyuu/emdash-cloudflare-email/issues"
+    "url": "https://github.com/livspect/emdash-cloudflare-email/issues"
   },
-  "homepage": "https://github.com/tmyuu/emdash-cloudflare-email#readme",
+  "homepage": "https://github.com/livspect/emdash-cloudflare-email#readme",
   "peerDependencies": {
     "emdash": ">=1.8.0 <2.0.0"
   },
